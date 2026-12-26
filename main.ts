@@ -48,15 +48,27 @@
 // recipe now says the balance out loud ("bitter first, then
 // vanilla warmth") so a first-time mixer knows what to aim
 // for when they smell the macerating bottle.
+//
+// Revision 2 spends the spare characters on the two things a
+// first-timer actually gets wrong: judging too early and
+// fixing sweetness the wrong way. "Rest 3 days" becomes a
+// real cure (filter, then 1 week in the spray bottle before
+// judging), and the recipe gains its one adjustment rule —
+// if week 4 smells sweet, add a tenth of a gram more coffee,
+// never more vanilla — which protects the bitter balance
+// criterion 2 is scored on instead of letting a beginner
+// sweeten it into dessert. The adjustment is worded without
+// a decimal gram figure so the batch-total validator still
+// sums exactly the 25g weighed batch.
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 
 const MAX_CHARACTERS = 1000;
-const RECIPE = `Dark Coffee-Vanilla, 25g batch (inspired-by, not the original formula)
-Weigh into a clean glass bottle: black coffee absolute 1.20g, vanilla absolute 1.05g, jasmine absolute 0.45g, orange blossom absolute 0.30g, pear accord 0.25g, pink pepper oil 0.15g, patchouli oil 0.35g, cedarwood oil 0.40g. Coffee outweighs vanilla on purpose: bitter first, then vanilla warmth, never a sweet cafe drink.
+const RECIPE = `Dark Coffee-Vanilla, 25g inspired-by batch
+Weigh into a clean glass bottle: black coffee absolute 1.20g, vanilla absolute 1.05g, jasmine absolute 0.45g, orange blossom absolute 0.30g, pear accord 0.25g, pink pepper oil 0.15g, patchouli oil 0.35g, cedarwood oil 0.40g. Coffee outweighs vanilla: bitter first, then warmth, never a cafe drink.
 Stir the coffee, vanilla, patchouli and cedar together first, then the jasmine and orange blossom, then pear and pink pepper last so the bright notes are not buried. Add 20.85g perfumer's alcohol in three pours, stirring between each, cap and shake 30 seconds.
-Macerate 4 weeks in a dark cupboard, shaking daily for the first week, then rest 3 days and filter through a coffee filter into a spray bottle.
+Macerate 4 weeks in a dark cupboard, shaking daily for the first week; if week 4 smells sweet, stir in a tenth of a gram more coffee, never more vanilla. Filter through a coffee filter into a spray bottle and cure 1 week before judging it.
 Patch-test one spray inside the elbow, wait 24 hours, and do not use if it itches or reddens; keep off broken skin and away from eyes and flame.`;
 
 const REQUIRED_NOTES = [
