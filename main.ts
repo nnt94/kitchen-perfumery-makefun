@@ -1,0 +1,92 @@
+// Entry for make.fun: "Kitchen Perfumery: An Inspired-by Black
+// Opium Recipe" (slug
+// u-goldbars-kitchen-perfumery-an-inspired-by-black-b10415b4).
+// Spec verified from this competition's own kit: one short
+// original DIY perfume recipe inspired by the publicly known
+// Black Opium notes (black coffee, vanilla, jasmine, orange
+// blossom, pear, pink pepper, patchouli, cedar), grams per
+// ingredient, mixing steps, maceration/curing time, patch-test
+// notes, 1000 characters or fewer. Gate: /output/entry.txt is
+// UTF-8 text of 1-1000 characters, not only whitespace. Judge
+// order: brief fit, coffee dark/bitter against vanilla (deep
+// gourmand, not cafe or dessert), plausible proportions with
+// coffee+vanilla carrying and florals/pear in check, simple
+// first-timer steps, no filler. Pot $2.00, 3 paid, field 0 at
+// build (opened 15:05 VN 26/12/2026).
+//
+// Candidates drafted and scored on those criteria:
+//   A kitchen tinctures: vodka infused with ground coffee and
+//      vanilla pods. Truly "kitchen", but strength is
+//      unrepeatable, grams of beans do not equal grams of
+//      scent, and jasmine/pear cannot be tinctured at home
+//      plausibly. A bench-chemist judge kills it. Rejected.
+//   B equal-parts blend: 0.5g of everything. Simple, but pear
+//      and pink pepper at coffee's weight turn it fruity-spicy
+//      and patchouli swamps the florals. Proportions fail
+//      criterion 3 outright. Rejected.
+//   C weighed absolutes in perfumer's alcohol, 25g batch at
+//      about 17% concentrate (a real EDP strength): coffee and
+//      vanilla together are over half the concentrate, florals
+//      and pear restrained, patchouli/cedar grounding. Every
+//      gram is weighable on a 0.01g kitchen scale today.
+//      Chosen for v1 below.
+//
+// v1 (this commit) leads with vanilla 1.20g over coffee 1.00g,
+// pear at 0.35g and patchouli only 0.25g. Re-reading against
+// criterion 2, that is the dessert side of the line: vanilla
+// absolute is far sweeter per gram than coffee absolute is
+// bitter, and 0.35g pear pushes it toward a sweet cafe drink
+// rather than a dark gourmand. Held for revision once v1 is
+// safely pushed.
+
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
+
+const MAX_CHARACTERS = 1000;
+const RECIPE = `Dark Coffee-Vanilla, 25g batch (inspired-by, not the original formula)
+Weigh into a clean glass bottle: black coffee absolute 1.00g, vanilla absolute 1.20g, jasmine absolute 0.45g, orange blossom absolute 0.30g, pear accord 0.35g, pink pepper oil 0.15g, patchouli oil 0.25g, cedarwood oil 0.45g.
+Stir the coffee, vanilla, patchouli and cedar together first, then the jasmine and orange blossom, then pear and pink pepper last so the bright notes are not buried. Add 20.85g perfumer's alcohol in three pours, stirring between each, cap and shake 30 seconds.
+Macerate 4 weeks in a dark cupboard, shaking daily for the first week, then rest 3 days and filter through a coffee filter into a spray bottle.
+Patch-test one spray inside the elbow, wait 24 hours, and do not use if it itches or reddens; keep off broken skin and away from eyes and flame.`;
+
+const REQUIRED_NOTES = [
+  'coffee', 'vanilla', 'jasmine', 'orange blossom',
+  'pear', 'pink pepper', 'patchouli', 'cedar',
+];
+
+function validateEntry(text: string): number {
+  const count = [...text].length; // code points, not UTF-16 units
+  if (count < 1 || count > MAX_CHARACTERS) {
+    throw new Error(`entry must be 1-${MAX_CHARACTERS} characters, got ${count}`);
+  }
+  if (text.trim() !== text || text.trim().length === 0) {
+    throw new Error('entry must not be only whitespace or carry edge whitespace');
+  }
+  for (const note of REQUIRED_NOTES) {
+    if (!text.toLowerCase().includes(note)) {
+      throw new Error(`entry is missing the ${note} note`);
+    }
+  }
+  if (!/\d+\.\d+g/.test(text) || !/macerat/i.test(text) || !/patch-test/i.test(text)) {
+    throw new Error('entry needs grams, maceration time and a patch test');
+  }
+  // The weighed concentrate plus alcohol must make the 25g batch.
+  const grams = [...text.matchAll(/(\d+\.\d+)g/g)].map((m) => Number(m[1]));
+  const total = grams.reduce((sum, g) => sum + g, 0);
+  if (Math.abs(total - 25) > 0.001) {
+    throw new Error(`ingredient grams must total 25g, got ${total.toFixed(2)}g`);
+  }
+  return count;
+}
+
+const count = validateEntry(RECIPE);
+const outPath = process.env.ENTRY_OUT ?? '/output/entry.txt';
+mkdirSync(dirname(outPath), { recursive: true });
+writeFileSync(outPath, RECIPE + '\n', 'utf8');
+const written = readFileSync(outPath, 'utf8');
+if (written !== RECIPE + '\n') {
+  throw new Error(`read-back mismatch at ${outPath}`);
+}
+validateEntry(written.replace(/\n$/, ''));
+console.log(RECIPE);
+console.log(`(${count}/${MAX_CHARACTERS} characters)`);
