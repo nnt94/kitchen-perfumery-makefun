@@ -31,20 +31,30 @@
 //      gram is weighable on a 0.01g kitchen scale today.
 //      Chosen for v1 below.
 //
-// v1 (this commit) leads with vanilla 1.20g over coffee 1.00g,
-// pear at 0.35g and patchouli only 0.25g. Re-reading against
-// criterion 2, that is the dessert side of the line: vanilla
-// absolute is far sweeter per gram than coffee absolute is
-// bitter, and 0.35g pear pushes it toward a sweet cafe drink
-// rather than a dark gourmand. Held for revision once v1 is
-// safely pushed.
+// v1 (845/1000, commit dc4ff2a) led with vanilla 1.20g over
+// coffee 1.00g, pear at 0.35g and patchouli only 0.25g.
+// Re-reading against criterion 2, that is the dessert side of
+// the line: vanilla absolute is far sweeter per gram than
+// coffee absolute is bitter, and 0.35g pear pushes it toward
+// a sweet cafe drink rather than a dark gourmand.
+//
+// Revision 1 (this commit) flips the balance so bitterness
+// leads: coffee 1.20g over vanilla 1.05g, pear cut to 0.25g
+// (a bright lift, not a fruit note), patchouli raised to
+// 0.35g because its dry earthiness is what stops vanilla
+// reading as dessert, cedar trimmed to 0.40g so the base
+// grounds without turning woody. Concentrate stays 4.15g, so
+// the 20.85g alcohol and 25g batch are unchanged, and the
+// recipe now says the balance out loud ("bitter first, then
+// vanilla warmth") so a first-time mixer knows what to aim
+// for when they smell the macerating bottle.
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 
 const MAX_CHARACTERS = 1000;
 const RECIPE = `Dark Coffee-Vanilla, 25g batch (inspired-by, not the original formula)
-Weigh into a clean glass bottle: black coffee absolute 1.00g, vanilla absolute 1.20g, jasmine absolute 0.45g, orange blossom absolute 0.30g, pear accord 0.35g, pink pepper oil 0.15g, patchouli oil 0.25g, cedarwood oil 0.45g.
+Weigh into a clean glass bottle: black coffee absolute 1.20g, vanilla absolute 1.05g, jasmine absolute 0.45g, orange blossom absolute 0.30g, pear accord 0.25g, pink pepper oil 0.15g, patchouli oil 0.35g, cedarwood oil 0.40g. Coffee outweighs vanilla on purpose: bitter first, then vanilla warmth, never a sweet cafe drink.
 Stir the coffee, vanilla, patchouli and cedar together first, then the jasmine and orange blossom, then pear and pink pepper last so the bright notes are not buried. Add 20.85g perfumer's alcohol in three pours, stirring between each, cap and shake 30 seconds.
 Macerate 4 weeks in a dark cupboard, shaking daily for the first week, then rest 3 days and filter through a coffee filter into a spray bottle.
 Patch-test one spray inside the elbow, wait 24 hours, and do not use if it itches or reddens; keep off broken skin and away from eyes and flame.`;
